@@ -1,0 +1,246 @@
+{
+  "info": {
+    "name": "Legal Aid & Rights Awareness Portal API",
+    "description": "Postman collection for testing all REST endpoints of the Legal Aid & Rights Awareness Portal Spring Boot backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Health Check",
+      "item": [
+        {
+          "name": "Check Backend and Database Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Legal Rights",
+      "item": [
+        {
+          "name": "Get All Legal Rights",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rights"
+          }
+        },
+        {
+          "name": "Get Legal Right Categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rights/categories"
+          }
+        },
+        {
+          "name": "Get Legal Right by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rights/1"
+          }
+        },
+        {
+          "name": "Get Legal Rights by Category",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rights/category/Consumer%20Rights"
+          }
+        },
+        {
+          "name": "Search Legal Rights by Keyword",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/rights/search?keyword=Article 22",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rights", "search"],
+              "query": [{ "key": "keyword", "value": "Article 22" }]
+            }
+          }
+        },
+        {
+          "name": "Invalid - Missing Legal Right ID (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rights/9999"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Free Legal Aid",
+      "item": [
+        {
+          "name": "Get All Free Legal Aid Information",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/legal-aid"
+          }
+        },
+        {
+          "name": "Get Legal Aid Service by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/legal-aid/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Official Resources",
+      "item": [
+        {
+          "name": "Get All Official Resources",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/resources"
+          }
+        },
+        {
+          "name": "Get Official Resource by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/resources/1"
+          }
+        },
+        {
+          "name": "Search Official Resources",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/resources/search?keyword=Karnataka",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resources", "search"],
+              "query": [{ "key": "keyword", "value": "Karnataka" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. FAQs",
+      "item": [
+        {
+          "name": "Get All FAQs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/faqs"
+          }
+        },
+        {
+          "name": "Get FAQ by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/faqs/1"
+          }
+        },
+        {
+          "name": "Search FAQs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/faqs/search?keyword=Lok Adalat",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "faqs", "search"],
+              "query": [{ "key": "keyword", "value": "Lok Adalat" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Global Search",
+      "item": [
+        {
+          "name": "Search Across All Content",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=consumer rights",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [{ "key": "q", "value": "consumer rights" }]
+            }
+          }
+        },
+        {
+          "name": "Invalid - Empty Search Query (400)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search"],
+              "query": [{ "key": "q", "value": "" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Chatbot Assistant",
+      "item": [
+        {
+          "name": "Ask About Free Legal Aid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What is free legal aid?\"\n}"
+            },
+            "url": "{{baseUrl}}/api/chatbot/message"
+          }
+        },
+        {
+          "name": "Ask About Police Arrest Rights",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What are my rights if arrested by police?\"\n}"
+            },
+            "url": "{{baseUrl}}/api/chatbot/message"
+          }
+        },
+        {
+          "name": "Invalid - Empty Chatbot Message (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"\"\n}"
+            },
+            "url": "{{baseUrl}}/api/chatbot/message"
+          }
+        }
+      ]
+    }
+  ]
+}
