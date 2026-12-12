@@ -1,4 +1,41 @@
+# Build & Maven
 **/target/
+*.jar
+*.war
+*.ear
+*.class
+
+# Environment & Secrets (never commit credentials)
+.env
+.env.*
 **/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Local Databases
+*.db
+*.mv.db
+*.trace.db
+*.sqlite
+*.sqlite3
+
+# Logs & Temp
+*.log
+logs/
+tmp/
+
+# IDE & Editors
 **/.idea/
+*.iml
 **/.vscode/
+.settings/
+.classpath
+.project
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Node (if any tooling is used locally)
+node_modules/

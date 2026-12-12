@@ -73,10 +73,15 @@ mysql -u root -p legal_aid_portal < src/main/resources/data.sql
 
 ## 3. Running the Backend Locally
 
-From inside `legal-aid-backend/`:
+From inside `backend/`:
 
 ```bash
 mvn spring-boot:run
+```
+
+Or run without MySQL using the built-in H2 profile (MySQL compatibility mode):
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=h2
 ```
 
 Or build and run the JAR:

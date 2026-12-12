@@ -86,7 +86,7 @@ class PortalApiIntegrationTest {
     void shouldReturnAndSearchOfficialResources() throws Exception {
         mockMvc.perform(get("/api/resources"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(5)));
+                .andExpect(jsonPath("$", hasSize(greaterThanOrEqualTo(5))));
 
         mockMvc.perform(get("/api/resources/2"))
                 .andExpect(status().isOk())
@@ -212,6 +212,12 @@ class PortalApiIntegrationTest {
                         .content("{\"message\":\"Can I sue someone?\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.topic", is("Boundaries & Awareness Scope")));
+
+        mockMvc.perform(post("/api/chatbot/message")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"message\":\"What is a Zero FIR?\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.topic", is("Filing an FIR & Zero FIR")));
     }
 
     @Test

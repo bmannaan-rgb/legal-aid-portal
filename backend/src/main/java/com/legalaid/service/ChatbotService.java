@@ -63,8 +63,23 @@ public class ChatbotService {
                     )
             ),
             new ChatRule(
+                    "Filing an FIR & Zero FIR",
+                    List.of("zero fir", "fir", "section 173", "bnss", "police complaint"),
+                    "Under Section 173 of the Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023, information "
+                            + "relating to a cognizable offence can be recorded by any police station irrespective "
+                            + "of territorial jurisdiction (commonly called a Zero FIR), and then forwarded to the "
+                            + "police station having local jurisdiction for investigation.",
+                    "know-your-rights",
+                    "https://www.indiacode.nic.in",
+                    List.of(
+                            "What are my rights if arrested by police?",
+                            "What is free legal aid?",
+                            "Where can I find official legal-aid contacts?"
+                    )
+            ),
+            new ChatRule(
                     "Rights Related to Police & Arrest Procedures",
-                    List.of("police", "arrest", "arrested", "detention", "custody", "magistrate", "24 hours", "fir"),
+                    List.of("police", "arrest", "arrested", "detention", "custody", "magistrate", "24 hours"),
                     "Under Article 22 of the Constitution of India, an arrested person has the right to be "
                             + "informed of the grounds of arrest as soon as possible, the right to consult and be "
                             + "defended by a legal practitioner of their choice, and the right to be produced before "

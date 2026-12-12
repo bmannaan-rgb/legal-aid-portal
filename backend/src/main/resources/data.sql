@@ -80,6 +80,42 @@ INSERT IGNORE INTO legal_rights (
  'Article 22 of the Constitution of India provides essential procedural safeguards upon arrest: the right to be informed of the grounds of arrest as soon as possible, the right to consult and be defended by a legal practitioner of one''s choice, and the right to be produced before the nearest magistrate within 24 hours of arrest (excluding journey time).',
  'Constitution of India, Article 22',
  'India Code (Constitution of India)',
+ 'https://www.indiacode.nic.in'),
+
+(9,
+ 'Right to Equality and Non-Discrimination',
+ 'Fundamental Rights',
+ 'Every person is equal before the law, and the State cannot discriminate unfairly based on religion, race, caste, sex, or place of birth.',
+ 'Article 14 of the Constitution of India guarantees equality before the law and equal protection of the laws within India. Article 15 prohibits the State from discriminating against any citizen solely on grounds of religion, race, caste, sex, or place of birth. Articles 16 to 18 further safeguard equality of opportunity in public employment and abolish untouchability and titles.',
+ 'Constitution of India, Articles 14, 15, 16, 17, and 18',
+ 'India Code (Constitution of India)',
+ 'https://www.indiacode.nic.in'),
+
+(10,
+ 'Safe Workplace and Equal Opportunity Safeguards (POSH Act)',
+ 'Women''s Rights',
+ 'Requires workplaces to prevent and address sexual harassment and supports equal treatment and safety at work.',
+ 'The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 mandates Internal Complaints Committees (ICC) at workplaces with 10 or more employees and Local Committees at the district level for smaller or unorganised workplaces, ensuring confidential and time-bound inquiry.',
+ 'Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013',
+ 'India Code (Central Acts)',
+ 'https://www.indiacode.nic.in'),
+
+(11,
+ 'Protection Against Child Labour and Abuse',
+ 'Children''s Rights',
+ 'Prohibits hazardous child employment below 14 years and provides strict statutory safeguards for child safety and protection.',
+ 'Article 24 of the Constitution prohibits employing children below 14 years in factories, mines, or hazardous occupations. Statutory frameworks including the POCSO Act, 2012 and the Juvenile Justice (Care and Protection of Children) Act, 2015 protect children from sexual offences, abuse, exploitation, and neglect.',
+ 'Constitution of India, Article 24; POCSO Act, 2012; Juvenile Justice Act, 2015',
+ 'India Code (Central Acts)',
+ 'https://www.indiacode.nic.in'),
+
+(12,
+ 'Filing an FIR and Zero FIR',
+ 'Rights related to police and legal procedures',
+ 'Allows victims of cognizable offences to report a crime at any police station, regardless of where the incident occurred.',
+ 'Under Section 173 of the Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023, information relating to a cognizable offence can be recorded by any police station irrespective of territorial jurisdiction (commonly called a Zero FIR), and then transferred to the police station having local jurisdiction for investigation.',
+ 'Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023 — Section 173',
+ 'India Code (BNSS 2023)',
  'https://www.indiacode.nic.in');
 
 -- 2. Free Legal Aid Services (legal_aid_services)
@@ -165,7 +201,31 @@ INSERT IGNORE INTO official_resources (
  'https://doj.gov.in',
  NULL,
  'Ministry of Law and Justice, Government of India',
- 'Department of Justice Official Portal');
+ 'Department of Justice Official Portal'),
+
+(6,
+ 'National Consumer Helpline (NCH)',
+ 'Portal under the Department of Consumer Affairs (INGRAM) enabling consumers to register grievances regarding defective goods, e-commerce, and deficient services.',
+ 'https://consumerhelpline.gov.in/',
+ 'Official Online Grievance Portal: https://consumerhelpline.gov.in/',
+ 'Department of Consumer Affairs, Government of India',
+ 'National Consumer Helpline'),
+
+(7,
+ 'National Commission for Women (NCW)',
+ 'Apex statutory body dedicated to safeguarding constitutional and legal rights of women and addressing complaints of rights violations.',
+ 'https://ncw.nic.in/',
+ 'Official Portal: https://ncw.nic.in/ (Complaints portal: https://ncwapps.nic.in/)',
+ 'New Delhi, India',
+ 'National Commission for Women'),
+
+(8,
+ 'National Commission for Protection of Child Rights (NCPCR)',
+ 'Statutory body under the Ministry of Women and Child Development ensuring laws and policies uphold child rights under the Constitution, RTE, POCSO, and Juvenile Justice Acts.',
+ 'https://ncpcr.gov.in/',
+ 'Official Portal: https://ncpcr.gov.in/',
+ 'New Delhi, India',
+ 'National Commission for Protection of Child Rights');
 
 -- 4. Frequently Asked Questions (faqs)
 INSERT IGNORE INTO faqs (id, question, answer, category) VALUES
@@ -207,4 +267,14 @@ INSERT IGNORE INTO faqs (id, question, answer, category) VALUES
 (8,
  'Where can I read the official text of Indian laws?',
  'You can read official Central and State Acts on the Government of India''s India Code portal at https://www.indiacode.nic.in.',
- 'Official Resources');
+ 'Official Resources'),
+
+(9,
+ 'What is a Zero FIR?',
+ 'A Zero FIR allows any police station to record a First Information Report for a cognizable offence regardless of where the crime happened (codified under Section 173 of the BNSS, 2023). The receiving station then forwards it to the police station with territorial jurisdiction.',
+ 'Legal Rights'),
+
+(10,
+ 'What is the difference between legal information and legal advice?',
+ 'Legal information explains general laws, rights, and official procedures in plain language for anyone to learn from—which is what this portal provides. Legal advice applies specific laws to an individual''s personal facts and recommends a legal strategy; only a qualified advocate or authorised legal professional can provide legal advice.',
+ 'About Portal');
