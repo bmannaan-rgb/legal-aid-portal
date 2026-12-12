@@ -21,7 +21,17 @@ window.PortalAPI = (function () {
     return `http://${host}:8080/api`;
   }
 
-  const API_BASE_URL = resolveApiBaseUrl();
+  let API_BASE_URL = resolveApiBaseUrl();
+
+  function getAlternateBaseUrl(currentBase) {
+    if (currentBase.startsWith("http://127.0.0.1:8080/")) {
+      return currentBase.replace("http://127.0.0.1:8080/", "http://localhost:8080/");
+    }
+    if (currentBase.startsWith("http://localhost:8080/")) {
+      return currentBase.replace("http://localhost:8080/", "http://127.0.0.1:8080/");
+    }
+    return null;
+  }
 
   function escapeHtml(str) {
     return String(str == null ? "" : str)
@@ -33,7 +43,6 @@ window.PortalAPI = (function () {
   }
 
   async function request(path, options = {}) {
-    const url = `${API_BASE_URL}${path}`;
     const headers = {
       Accept: "application/json",
       ...(options.headers || {})
@@ -41,14 +50,25 @@ window.PortalAPI = (function () {
 
     let response;
     try {
-      response = await fetch(url, { ...options, headers });
+      response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
     } catch (networkErr) {
-      const err = new Error(
-        `Unable to reach the backend server (${API_BASE_URL}). Please ensure the Spring Boot API is running on port 8080.`
-      );
-      err.isNetworkError = true;
-      err.cause = networkErr;
-      throw err;
+      const altBase = getAlternateBaseUrl(API_BASE_URL);
+      if (altBase) {
+        try {
+          response = await fetch(`${altBase}${path}`, { ...options, headers });
+          API_BASE_URL = altBase;
+        } catch (_) {
+          response = null;
+        }
+      }
+      if (!response) {
+        const err = new Error(
+          `Unable to reach the backend server (${API_BASE_URL}). Please ensure the Spring Boot API is running on port 8080.`
+        );
+        err.isNetworkError = true;
+        err.cause = networkErr;
+        throw err;
+      }
     }
 
     let payload = null;
