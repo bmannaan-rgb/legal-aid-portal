@@ -16,7 +16,9 @@ window.PortalAPI = (function () {
     if (window.location.port === "8080") {
       return "/api";
     }
-    return "http://localhost:8080/api";
+    const host =
+      window.location.hostname === "127.0.0.1" ? "127.0.0.1" : "localhost";
+    return `http://${host}:8080/api`;
   }
 
   const API_BASE_URL = resolveApiBaseUrl();
@@ -42,7 +44,7 @@ window.PortalAPI = (function () {
       response = await fetch(url, { ...options, headers });
     } catch (networkErr) {
       const err = new Error(
-        "Unable to reach the backend server. Please ensure the Spring Boot API is running on http://localhost:8080."
+        `Unable to reach the backend server (${API_BASE_URL}). Please ensure the Spring Boot API is running on port 8080.`
       );
       err.isNetworkError = true;
       err.cause = networkErr;

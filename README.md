@@ -61,6 +61,12 @@ Legal-Aid And Right Awarness Portal/
 
 ## Setup & Running Locally
 
+### Quick Start (Windows)
+
+Run `start-portal.bat` (or `.\start-portal.ps1`) from the repository root to start both the Spring Boot backend (`http://localhost:8080`) and the frontend (`http://localhost:5500`).
+
+> If MySQL is not running on `localhost:3306` and no custom `DB_URL` or Spring profile is set, `LegalAidApplication` automatically falls back to the embedded `h2` profile (MySQL compatibility mode) and seeds the verified data so the app works immediately out of the box.
+
 ### 1. Start the Backend (`http://localhost:8080`)
 
 #### Option A: With MySQL (Recommended for persistent DB)
